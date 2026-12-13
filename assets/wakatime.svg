@@ -50,7 +50,7 @@
   <!-- Card Title & Total Time -->
   <g data-testid="card-title" transform="translate(25, 35)">
     <text x="0" y="0" class="header" data-testid="header">WakaTime Stats</text>
-    <text x="445" y="0" text-anchor="end" class="total-time">277 hrs 55 mins</text>
+    <text x="445" y="0" text-anchor="end" class="total-time">278 hrs 14 mins</text>
   </g>
 
   <!-- Main Card Body -->
@@ -61,18 +61,18 @@
     </mask>
 
     <!-- Language Progress Segments -->
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="25.00" y="0" width="113.24" height="8" fill="#3572A5" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="138.24" y="0" width="85.38" height="8" fill="#f1e05a" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="223.62" y="0" width="63.30" height="8" fill="#083fa1" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="286.92" y="0" width="33.74" height="8" fill="#3178c6" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.66" y="0" width="25.86" height="8" fill="#858585" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="346.52" y="0" width="16.96" height="8" fill="#89e051" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="363.48" y="0" width="16.87" height="8" fill="#e34c26" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="380.35" y="0" width="14.51" height="8" fill="#663399" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="394.86" y="0" width="13.98" height="8" fill="#292929" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="408.84" y="0" width="12.02" height="8" fill="#cb171e" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="420.86" y="0" width="8.64" height="8" fill="#858585" />
-    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="429.49" y="0" width="8.10" height="8" fill="#00ADD8" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="25.00" y="0" width="113.12" height="8" fill="#3572A5" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="138.12" y="0" width="85.30" height="8" fill="#f1e05a" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="223.42" y="0" width="63.22" height="8" fill="#083fa1" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="286.63" y="0" width="33.70" height="8" fill="#3178c6" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.33" y="0" width="26.31" height="8" fill="#858585" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="346.64" y="0" width="16.96" height="8" fill="#89e051" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="363.60" y="0" width="16.87" height="8" fill="#e34c26" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="380.47" y="0" width="14.47" height="8" fill="#663399" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="394.94" y="0" width="13.93" height="8" fill="#292929" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="408.88" y="0" width="12.02" height="8" fill="#cb171e" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="420.90" y="0" width="8.64" height="8" fill="#858585" />
+    <rect mask="url(#rect-mask)" data-testid="lang-progress" x="429.53" y="0" width="8.06" height="8" fill="#00ADD8" />
     <rect mask="url(#rect-mask)" data-testid="lang-progress" x="437.59" y="0" width="6.99" height="8" fill="#00c0b5" />
     <rect mask="url(#rect-mask)" data-testid="lang-progress" x="444.58" y="0" width="4.05" height="8" fill="#F44D27" />
     <rect mask="url(#rect-mask)" data-testid="lang-progress" x="448.63" y="0" width="2.76" height="8" fill="#384d54" />
@@ -132,7 +132,7 @@
     <g transform="translate(25, 75)">
       <circle cx="5" cy="6" r="5" fill="#858585" />
       <text data-testid="lang-name" x="15" y="10" class="lang-name">
-        Other - 16 hrs 8 mins
+        Other - 16 hrs 27 mins
       </text>
     </g>
     <g transform="translate(230, 75)">
