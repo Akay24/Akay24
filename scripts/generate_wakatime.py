@@ -6,6 +6,7 @@ Generate a real-time WakaTime Stats SVG card matching the compact midnight-purpl
 import base64
 import json
 import os
+import re
 import ssl
 import sys
 import time
@@ -126,6 +127,27 @@ def fetch_wakatime_stats(api_key, time_range="all_time"):
         raise ValueError(f"Unexpected WakaTime API response: {data}")
     return data["data"]
 
+def parse_duration_to_seconds(text):
+    """Parse WakaTime duration text like '284 hrs 25 mins' into seconds."""
+    if not text:
+        return 0
+    hrs = re.search(r"(\d[\d,]*)\s*hrs?", text)
+    mins = re.search(r"(\d+)\s*mins?", text)
+    h = int(hrs.group(1).replace(",", "")) if hrs else 0
+    m = int(mins.group(1)) if mins else 0
+    return h * 3600 + m * 60
+
+def extract_existing_total_seconds(svg_path):
+    """Extract the previously rendered total-time from an existing SVG card."""
+    if not os.path.exists(svg_path):
+        return 0
+    try:
+        with open(svg_path, "r", encoding="utf-8") as f:
+            match = re.search(r'class="total-time">([^<]+)<', f.read())
+        return parse_duration_to_seconds(match.group(1)) if match else 0
+    except Exception:
+        return 0
+
 def fetch_all_time_total(api_key):
     """Fetch real-time total time from all_time_since_today."""
     ctx = ssl._create_unverified_context()
@@ -135,8 +157,12 @@ def fetch_all_time_total(api_key):
         headers=_get_auth_headers(api_key),
     )
     try:
-        data = _fetch_url_with_retry(req, timeout=15, max_retries=2, backoff=2, context=ctx)
-        return data.get("data", {}).get("text", "")
+        data = _fetch_url_with_retry(req, timeout=15, max_retries=3, backoff=3, context=ctx)
+        payload = data.get("data", {})
+        if payload.get("text"):
+            return payload["text"]
+        print(f"Notice: all_time_since_today returned empty text: {payload}", file=sys.stderr)
+        return ""
     except Exception as e:
         print(f"Notice: Could not fetch real-time total time ({e})", file=sys.stderr)
         return ""
@@ -346,7 +372,19 @@ def main():
         raise
 
     print("Fetching real-time total coding time...")
-    total_time = fetch_all_time_total(api_key) or stats.get("human_readable_total", "")
+    total_time = fetch_all_time_total(api_key)
+    stats_total = stats.get("human_readable_total", "")
+
+    if not total_time:
+        prev_seconds = extract_existing_total_seconds(output_path)
+        fallback_seconds = parse_duration_to_seconds(stats_total)
+        if prev_seconds > fallback_seconds:
+            print(
+                f"Notice: Keeping existing {output_path} because fallback ({stats_total}) is older than recorded total.",
+                file=sys.stderr,
+            )
+            sys.exit(0)
+        total_time = stats_total
 
     print("Loading language colors...")
     colors = get_language_colors()
